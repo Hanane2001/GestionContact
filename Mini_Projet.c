@@ -14,6 +14,13 @@ typedef struct{
     char *email;
 }Contact;
 
+//Supprimer le '\n'
+void suppRetour(char *c){
+    if(c[strlen(c)-1]=='\n'){
+        c[strlen(c)-1]='\0';
+    }
+}
+
 //Ajouter un Contact
 void AjouterCont(Contact *c){
     int n,a;
@@ -23,21 +30,21 @@ void AjouterCont(Contact *c){
     printf("Entrez nombre de caractere d'email:");
     scanf("%d",&a);
     getchar();
+
     c->nom=malloc((n+1)*sizeof(char));
     c->email=malloc((a+1)*sizeof(char));
+
     printf("Entrez le nom:");
     fgets(c->nom,(n+1),stdin);
-    if(c->nom[strlen(c->nom)-1]=='\n'){
-        c->nom[strlen(c->nom)-1]='\0';
-    }
-    printf("\nEntrez l'email:");
+    suppRetour(c->nom);
+
+    printf("Entrez le tele:");
+    fgets(c->tele,sizeof(char),stdin);
+    suppRetour(c->tele);
+
+    printf("Entrez l'email:");
     fgets(c->email,(a+1),stdin);
-    if(c->email[strlen(c->email)-1]=='\n'){
-        c->email[strlen(c->email)-1]='\0';
-    }
-    printf("\nEntrez le tele:");
-    //fgets(c->tele,11,stdin);
-    scanf("%s",c->tele);
+    suppRetour(c->email);
 }
 
 void Ajouter(Contact *c, int n){
@@ -89,16 +96,19 @@ void Echange(Contact *c){
     printf("Entrez les nouvelle Info:");
     printf("\nEntrez nombre de caractere de new email:");
     scanf("%d",&a);
+    getchar();
+
     free(c->email);
+
     c->email=malloc((a+1)*sizeof(char));
-    printf("\nEntrez le new tele:");
-    //fgets(c->tele,11,stdin);
-    scanf("%s",c->tele);
-    printf("\nEntrez le new email:");
+
+    printf("Entrez le new tele:");
+    fgets(c->tele,sizeof(char),stdin);
+    suppRetour(c->tele);
+
+    printf("Entrez le new email:");
     fgets(c->email,a+1,stdin);
-    if(c->email[strlen(c->email)-1]=='\n'){
-        c->email[strlen(c->email)-1]='\0';
-    }
+    suppRetour(c->email);
 }
 
 //Modifier Un Contact
